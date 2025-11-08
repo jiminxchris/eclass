@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+body {
+    font-family: 'Noto+Sans+KR', sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* ⬇️ 페이지가 길어질 수 있으므로 top 정렬 */
+    padding-top: 4rem; /* ⬇️ 상단 여백 추가 */
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* ⬇️ 모든 페이지에서 공용으로 사용할 '카드' 스타일 */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 2rem 2.5rem;
+    width: 90%; /* ⬇️ 너비를 유동적으로 */
+    max-width: 500px; /* ⬇️ 최대 너비 설정 */
+    text-align: center;
+    margin-bottom: 4rem; /* ⬇️ 하단 여백 */
+}
+
+/* ⬇️ 공용 헤더 스타일 (예: '학생 모둠 편성 프로그램') */
+.card-header {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+/* ⬇️ 공용 버튼 스타일 (<a> 태그에도 적용되도록) */
+.btn {
+    display: block; /* ⬇️ a 태그도 버튼처럼 보이도록 */
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    transition: opacity 0.2s ease;
+    text-decoration: none; /* ⬇️ a 태그의 밑줄 제거 */
+    box-sizing: border-box; /* ⬇️ 패딩 계산을 위해 추가 */
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* ⬇️ 버튼 색상 (기존과 동일) */
+.btn-blue { background-color: #3B82F6; }
+.btn-green { background-color: #10B981; }
+.btn-purple { background-color: #8B5CF6; }
+.btn-orange { background-color: #F59E0B; }
+
+footer {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 1.5rem;
+}
+
+/* style.css (하단에 이어서 추가) 
+*/
+
+/* --- 자리 배치 (교실, 버스) 공용 스타일 --- */
+.seating-chart {
+    display: grid;
+    gap: 10px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.seat {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.8rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    min-height: 30px; /* 최소 높이 */
+    border: 1px solid #ddd;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* 교실 자리 배치 (스크린샷 기반) */
+.seat-empty {
+    background-color: #fff8e1; /* 비어있을 때 (연한 노랑) */
+    color: #a98274;
+    border-color: #ffe0b2;
+}
+.seat-filled {
+    background-color: #fff8e1; /* 채워졌을 때 (동일) */
+    color: #000;
+    font-weight: 700;
+    border-color: #ffe0b2;
+}
+.seat-label {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    font-weight: 700;
+    padding: 0.5rem;
+    min-height: auto;
+}
+.seat-label-teacher {
+    background-color: #8d6e63; /* 선생님 책상 (갈색) */
+    color: white;
+}
+.seat-label-board {
+    background-color: #388e3c; /* 칠판 (녹색) */
+    color: white;
+}
+
+/* 버스 자리 배치 (스크린샷 기반) */
+.seat-bus-empty {
+    background-color: #eceff1; /* 비어있을 때 (회색) */
+    color: #78909c;
+}
+.seat-male {
+    background-color: #e3f2fd; /* 남자 (파랑) */
+    color: #1e88e5;
+    font-weight: 700;
+}
+.seat-female {
+    background-color: #fce4ec; /* 여자 (핑크) */
+    color: #d81b60;
+    font-weight: 700;
+}
+.exclude-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* 3열 체크박스 */
+    gap: 0.5rem;
+}
+.exclude-list label {
+    display: block;
+    font-size: 0.9rem;
+}
+
+/* --- 모둠 편성 스타일 --- */
+.option-group {
+    margin-bottom: 1.5rem;
+}
+.option-group-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+.option-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.option-btn {
+    flex: 1;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    font-weight: 500;
+}
+.option-btn.selected {
+    background-color: #42a5f5;
+    color: white;
+    border-color: #42a5f5;
+    font-weight: 700;
+}
+
+.groups-result-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+    text-align: left;
+}
+.group-box {
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 1rem;
+}
+.group-box h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 0.8rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+}
+.group-box p {
+    font-size: 1rem;
+    margin: 0.3rem 0;
+    color: #111;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모둠 편성 프로그램</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card" style="max-width: 700px;">
+        <h1 class="card-header">학생 모둠 편성 프로그램</h1>
+        
+        <div class="option-group">
+            <div class="option-group-title">모둠원 수</div>
+            <div class="option-buttons" id="group-size-options">
+                <button class="option-btn selected" data-value="4">4명</button>
+                <button class="option-btn" data-value="3">3명</button>
+            </div>
+        </div>
+
+        <div class="option-group">
+            <div class="option-group-title">모둠 구성 방식</div>
+            <div class="option-buttons" id="group-method-options">
+                <button class="option-btn selected" data-value="mixed">혼성</button>
+                <button class="option-btn" data-value="gender">같은 성별</button>
+            </div>
+        </div>
+
+        <button id="btn-group" class="btn btn-purple" style="margin-top: 2rem;">
+            모둠 편성하기
+        </button>
+
+        <hr style="margin: 2rem 0;">
+
+        <div class="groups-result-container" id="groups-result-container">
+            </div>
+    </div>
+
+    <script src="groups.js"></script>
+</body>
+</html>

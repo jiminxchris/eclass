@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>버스 자리 배치</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 버스 배치 전용 CSS (4열 그리드) */
+        .seating-chart.bus {
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            max-width: 450px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 class="card-header">🚌 버스 좌석 배치</h1>
+        
+        <div class="seating-chart bus" id="seat-grid">
+            </div>
+
+        <button id="btn-assign" class="btn btn-green">배정</button>
+
+        <hr style="margin: 2rem 0 1.5rem;">
+
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">
+            제외 학생 선택
+        </h3>
+        <div class="exclude-list" id="exclude-list-container">
+            </div>
+    </div>
+
+    <script src="bus.js"></script>
+</body>
+</html>
